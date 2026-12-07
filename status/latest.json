@@ -1,6 +1,6 @@
 {
-  "at_utc": "2026-12-07T08:14:11.728904+00:00",
-  "seconds_since_previous_observation": 31831,
+  "at_utc": "2026-12-07T21:56:27.483128+00:00",
+  "seconds_since_previous_observation": 49335,
   "event": "unchanged",
   "healthy": true,
   "signature": "healthy",
@@ -12,7 +12,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/",
       "content_type": "text/html; charset=utf-8",
-      "elapsed_seconds": 0.459
+      "elapsed_seconds": 0.38
     },
     {
       "url": "https://bizntools.com/tools",
@@ -20,7 +20,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/tools",
       "content_type": "text/html; charset=utf-8",
-      "elapsed_seconds": 0.607
+      "elapsed_seconds": 0.624
     },
     {
       "url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
@@ -28,7 +28,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
       "content_type": "text/html; charset=utf-8",
-      "elapsed_seconds": 0.522
+      "elapsed_seconds": 0.476
     },
     {
       "url": "https://bizntools.com/documents/merge-pdf",
@@ -36,7 +36,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/documents/merge-pdf",
       "content_type": "text/html; charset=utf-8",
-      "elapsed_seconds": 0.436
+      "elapsed_seconds": 0.434
     },
     {
       "url": "https://www.bizntools.com/",
@@ -44,7 +44,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/",
       "content_type": "text/html; charset=utf-8",
-      "elapsed_seconds": 0.863
+      "elapsed_seconds": 0.872
     },
     {
       "url": "https://bizntools.com/sitemap.xml",
@@ -52,7 +52,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/sitemap.xml",
       "content_type": "application/xml",
-      "elapsed_seconds": 0.658
+      "elapsed_seconds": 0.281
     },
     {
       "url": "https://bizntools.com/_next/static/immutable/chunks/3kt05ki14aj2o.js",
@@ -60,15 +60,15 @@
       "status": 200,
       "final_url": "https://bizntools.com/_next/static/immutable/chunks/3kt05ki14aj2o.js",
       "content_type": "application/javascript; charset=utf-8",
-      "elapsed_seconds": 0.237
+      "elapsed_seconds": 0.271
     },
     {
-      "url": "https://bizntools.com/_next/static/immutable/chunks/352md1eflije0.css",
+      "url": "https://bizntools.com/_next/static/immutable/chunks/24ty3u9_qbr1g.css",
       "ok": true,
       "status": 200,
-      "final_url": "https://bizntools.com/_next/static/immutable/chunks/352md1eflije0.css",
+      "final_url": "https://bizntools.com/_next/static/immutable/chunks/24ty3u9_qbr1g.css",
       "content_type": "text/css; charset=utf-8",
-      "elapsed_seconds": 0.277
+      "elapsed_seconds": 0.249
     }
   ],
   "retried": false,
