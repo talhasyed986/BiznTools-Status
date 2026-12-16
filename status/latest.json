@@ -1,176 +1,76 @@
 {
-  "at_utc": "2026-12-16T12:26:28.666997+00:00",
-  "seconds_since_previous_observation": 40421,
-  "event": "incident_started",
-  "healthy": false,
-  "signature": "bddbe857693cbbe7fbc46609273f7aa09f7eddad07c6c8efa0eb56232adccab8",
-  "failures": [
-    {
-      "url": "https://bizntools.com/",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.181
-    },
-    {
-      "url": "https://bizntools.com/tools",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.18
-    },
-    {
-      "url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.181
-    },
-    {
-      "url": "https://bizntools.com/documents/merge-pdf",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.07
-    },
-    {
-      "url": "https://www.bizntools.com/",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.127
-    },
-    {
-      "url": "https://bizntools.com/sitemap.xml",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.062
-    },
-    {
-      "url": "https://bizntools.com/",
-      "check": "script",
-      "ok": false,
-      "error": "Expected first-party asset reference missing"
-    },
-    {
-      "url": "https://bizntools.com/",
-      "check": "stylesheet",
-      "ok": false,
-      "error": "Expected first-party asset reference missing"
-    }
-  ],
+  "at_utc": "2026-12-16T21:45:00.595880+00:00",
+  "seconds_since_previous_observation": 33511,
+  "event": "recovered",
+  "healthy": true,
+  "signature": "healthy",
+  "failures": [],
   "checks": [
     {
       "url": "https://bizntools.com/",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.181
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/",
+      "content_type": "text/html",
+      "elapsed_seconds": 0.2
     },
     {
       "url": "https://bizntools.com/tools",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.18
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/tools",
+      "content_type": "text/html",
+      "elapsed_seconds": 0.24
     },
     {
       "url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.181
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
+      "content_type": "text/html",
+      "elapsed_seconds": 0.201
     },
     {
       "url": "https://bizntools.com/documents/merge-pdf",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.07
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/documents/merge-pdf",
+      "content_type": "text/html",
+      "elapsed_seconds": 0.2
     },
     {
       "url": "https://www.bizntools.com/",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.127
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/",
+      "content_type": "text/html",
+      "elapsed_seconds": 0.342
     },
     {
       "url": "https://bizntools.com/sitemap.xml",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.062
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/sitemap.xml",
+      "content_type": "application/xml",
+      "elapsed_seconds": 0.147
     },
     {
-      "url": "https://bizntools.com/",
-      "check": "script",
-      "ok": false,
-      "error": "Expected first-party asset reference missing"
+      "url": "https://bizntools.com/_next/static/chunks/22_8l6pymiodw.js",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/_next/static/chunks/22_8l6pymiodw.js",
+      "content_type": "text/javascript",
+      "elapsed_seconds": 0.105
     },
     {
-      "url": "https://bizntools.com/",
-      "check": "stylesheet",
-      "ok": false,
-      "error": "Expected first-party asset reference missing"
+      "url": "https://bizntools.com/_next/static/chunks/21ake21ntyd1k.css",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://bizntools.com/_next/static/chunks/21ake21ntyd1k.css",
+      "content_type": "text/css",
+      "elapsed_seconds": 0.091
     }
   ],
-  "retried": true,
-  "first_attempt": [
-    {
-      "url": "https://bizntools.com/",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.126
-    },
-    {
-      "url": "https://bizntools.com/tools",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.135
-    },
-    {
-      "url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.127
-    },
-    {
-      "url": "https://bizntools.com/documents/merge-pdf",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.056
-    },
-    {
-      "url": "https://www.bizntools.com/",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.162
-    },
-    {
-      "url": "https://bizntools.com/sitemap.xml",
-      "ok": false,
-      "status": 402,
-      "error": "HTTP Error 402: Payment Required",
-      "elapsed_seconds": 0.118
-    },
-    {
-      "url": "https://bizntools.com/",
-      "check": "script",
-      "ok": false,
-      "error": "Expected first-party asset reference missing"
-    },
-    {
-      "url": "https://bizntools.com/",
-      "check": "stylesheet",
-      "ok": false,
-      "error": "Expected first-party asset reference missing"
-    }
-  ]
+  "retried": false,
+  "first_attempt": null
 }

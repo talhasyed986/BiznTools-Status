@@ -487,5 +487,81 @@
         "error": "Expected first-party asset reference missing"
       }
     ]
+  },
+  {
+    "at_utc": "2026-12-16T21:45:00.595880+00:00",
+    "seconds_since_previous_observation": 33511,
+    "event": "recovered",
+    "healthy": true,
+    "signature": "healthy",
+    "failures": [],
+    "checks": [
+      {
+        "url": "https://bizntools.com/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/",
+        "content_type": "text/html",
+        "elapsed_seconds": 0.2
+      },
+      {
+        "url": "https://bizntools.com/tools",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/tools",
+        "content_type": "text/html",
+        "elapsed_seconds": 0.24
+      },
+      {
+        "url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
+        "content_type": "text/html",
+        "elapsed_seconds": 0.201
+      },
+      {
+        "url": "https://bizntools.com/documents/merge-pdf",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/documents/merge-pdf",
+        "content_type": "text/html",
+        "elapsed_seconds": 0.2
+      },
+      {
+        "url": "https://www.bizntools.com/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/",
+        "content_type": "text/html",
+        "elapsed_seconds": 0.342
+      },
+      {
+        "url": "https://bizntools.com/sitemap.xml",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/sitemap.xml",
+        "content_type": "application/xml",
+        "elapsed_seconds": 0.147
+      },
+      {
+        "url": "https://bizntools.com/_next/static/chunks/22_8l6pymiodw.js",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/_next/static/chunks/22_8l6pymiodw.js",
+        "content_type": "text/javascript",
+        "elapsed_seconds": 0.105
+      },
+      {
+        "url": "https://bizntools.com/_next/static/chunks/21ake21ntyd1k.css",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://bizntools.com/_next/static/chunks/21ake21ntyd1k.css",
+        "content_type": "text/css",
+        "elapsed_seconds": 0.091
+      }
+    ],
+    "retried": false,
+    "first_attempt": null
   }
 ]
