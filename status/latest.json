@@ -1,6 +1,6 @@
 {
-  "at_utc": "2026-12-21T08:55:45.998431+00:00",
-  "seconds_since_previous_observation": 24564,
+  "at_utc": "2026-12-21T18:58:21.910134+00:00",
+  "seconds_since_previous_observation": 36155,
   "event": "unchanged",
   "healthy": true,
   "signature": "healthy",
@@ -12,7 +12,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/",
       "content_type": "text/html",
-      "elapsed_seconds": 0.16
+      "elapsed_seconds": 0.289
     },
     {
       "url": "https://bizntools.com/tools",
@@ -20,7 +20,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/tools",
       "content_type": "text/html",
-      "elapsed_seconds": 0.177
+      "elapsed_seconds": 0.174
     },
     {
       "url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
@@ -28,7 +28,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/inventory-operations/acres-per-hour-calculator",
       "content_type": "text/html",
-      "elapsed_seconds": 0.163
+      "elapsed_seconds": 0.365
     },
     {
       "url": "https://bizntools.com/documents/merge-pdf",
@@ -36,7 +36,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/documents/merge-pdf",
       "content_type": "text/html",
-      "elapsed_seconds": 0.146
+      "elapsed_seconds": 0.264
     },
     {
       "url": "https://www.bizntools.com/",
@@ -44,7 +44,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/",
       "content_type": "text/html",
-      "elapsed_seconds": 0.182
+      "elapsed_seconds": 0.281
     },
     {
       "url": "https://bizntools.com/sitemap.xml",
@@ -52,7 +52,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/sitemap.xml",
       "content_type": "application/xml",
-      "elapsed_seconds": 0.049
+      "elapsed_seconds": 0.124
     },
     {
       "url": "https://bizntools.com/_next/static/chunks/22_8l6pymiodw.js",
@@ -60,7 +60,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/_next/static/chunks/22_8l6pymiodw.js",
       "content_type": "text/javascript",
-      "elapsed_seconds": 0.053
+      "elapsed_seconds": 0.061
     },
     {
       "url": "https://bizntools.com/_next/static/chunks/29n-kvx5h6yjw.css",
@@ -68,7 +68,7 @@
       "status": 200,
       "final_url": "https://bizntools.com/_next/static/chunks/29n-kvx5h6yjw.css",
       "content_type": "text/css",
-      "elapsed_seconds": 0.106
+      "elapsed_seconds": 0.146
     }
   ],
   "retried": false,
