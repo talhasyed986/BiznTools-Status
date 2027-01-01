@@ -1,7 +1,7 @@
 import datetime
 import unittest
 
-from check import Homepage, ORIGIN, observation_interval_seconds
+from check import Homepage, ORIGIN, PAYCHECK, PaycheckPage, observation_interval_seconds
 
 
 class HomepageTests(unittest.TestCase):
@@ -39,3 +39,33 @@ class ObservationIntervalTests(unittest.TestCase):
         for previous in [None, {}, {'at_utc': 'bad'}, {'at_utc': '2026-12-01T00:00:00+00:00'}]:
             with self.subTest(previous=previous):
                 self.assertIsNone(observation_interval_seconds(previous, self.now))
+
+
+class PaycheckPageTests(unittest.TestCase):
+    midnight = datetime.datetime(2027, 1, 1, 5, tzinfo=datetime.timezone.utc)
+    canonical = f'<link href="{ORIGIN}{PAYCHECK}" rel="canonical">'
+    old = '<input value="2026" name="pc-year" type="radio" checked/>'
+    new = '<input type="radio" name="pc-year" checked="" value="2027"/>'
+
+    def test_rollover_at_eastern_midnight(self):
+        old = self.canonical + self.old + self.new.replace('checked=""', '')
+        before = self.midnight - datetime.timedelta(seconds=1)
+        self.assertIsNone(PaycheckPage().error(old, before))
+        self.assertIn('2027', PaycheckPage().error(old, self.midnight))
+        self.assertIsNone(PaycheckPage().error(self.canonical + self.new, self.midnight))
+
+    def test_needs_one_selected_paycheck_year_and_the_right_canonical(self):
+        for body in (self.new, self.canonical + self.old + self.new,
+                     self.canonical + self.new.replace('pc-year', 'other-year'),
+                     self.canonical + f'<script>{self.new}</script>',
+                     self.canonical + self.new + self.canonical):
+            with self.subTest(body=body):
+                self.assertIsNotNone(PaycheckPage().error(body, self.midnight))
+
+    def test_indexability_in_headers_and_page(self):
+        page = self.canonical + self.new + '<meta name="robots" content="index, follow">'
+        self.assertIsNone(PaycheckPage().error(page, self.midnight, ['noarchive', 'OtherBot: noindex']))
+        self.assertIn('indexing', PaycheckPage().error(page, self.midnight, ['googlebot:noindex']))
+        self.assertIn('indexing', PaycheckPage().error(page, self.midnight, ['noindex,follow']))
+        blocked = page + '<meta name="googlebot" content="NONE">'
+        self.assertIn('indexing', PaycheckPage().error(blocked, self.midnight))

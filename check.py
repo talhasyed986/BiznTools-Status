@@ -5,12 +5,14 @@ from pathlib import Path
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError
 from urllib.parse import urlsplit, urljoin
+from zoneinfo import ZoneInfo
 import datetime, fcntl, hashlib, json, os, re, tempfile, time
 
 ROOT = Path(os.environ.get('BIZNTOOLS_STATUS_DIR', Path(__file__).resolve().parent / 'status'))
 ROOT.mkdir(parents=True, exist_ok=True)
 ORIGIN = 'https://bizntools.com'
-PAGES = [('/', None), ('/tools', 'BiznTools'),
+PAYCHECK = '/taxes/paycheck-calculator'
+PAGES = [('/', None), (PAYCHECK, None), ('/tools', 'BiznTools'),
          ('/inventory-operations/acres-per-hour-calculator', 'Acres Per Hour Calculator'),
          ('/documents/merge-pdf', 'Merge PDF')]
 
@@ -46,6 +48,46 @@ class Homepage(HTMLParser):
         self.close()
         return (self.canonicals in ([ORIGIN], [ORIGIN + '/'])
                 and self.has_heading and self.has_directory_link)
+
+class PaycheckPage(HTMLParser):
+    """Check the default a visitor gets without entering any pay details."""
+
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.selected = []
+        self.robots = []
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == 'link' and 'canonical' in (attrs.get('rel') or '').lower().split():
+            self.canonicals.append(attrs.get('href'))
+        elif tag == 'meta' and (attrs.get('name') or '').lower() in ('robots', 'googlebot'):
+            self.robots.append(attrs.get('content') or '')
+        elif (tag == 'input' and (attrs.get('type') or '').lower() == 'radio'
+              and attrs.get('name') == 'pc-year' and 'checked' in attrs):
+            self.selected.append(attrs.get('value'))
+
+    def error(self, body, now, robot_headers=()):
+        self.feed(body)
+        self.close()
+        if self.canonicals != [ORIGIN + PAYCHECK]:
+            return 'Paycheck page canonical missing or incorrect'
+        for header in robot_headers:
+            # Only the general and Googlebot directives affect this Google check.
+            agent, colon, value = header.partition(':')
+            if agent.strip().lower() == 'googlebot':
+                self.robots.append(value)
+            elif not colon or not re.fullmatch(r'[\w*-]+', agent.strip()):
+                self.robots.append(header)
+        for rule in self.robots:
+            if re.search(r'(?:^|[,\s])(?:noindex|none)(?:$|[,\s])', rule, re.I):
+                return 'Paycheck page blocks indexing'
+        year = now.astimezone(ZoneInfo('America/New_York')).year
+        if self.selected != [str(year)]:
+            return f'Paycheck page must default to {year} US Eastern'
+        return None
+
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -91,6 +133,13 @@ def fetch(url, marker=None, content_type=None):
             elif url in (ORIGIN + '/', 'https://www.bizntools.com/') and (
                     response.url not in (ORIGIN, ORIGIN + '/') or not Homepage().matches(text)):
                 row['error'] = 'Homepage canonical, heading or tool directory link missing'
+            elif url == ORIGIN + PAYCHECK:
+                error = PaycheckPage().error(text, datetime.datetime.now(datetime.timezone.utc),
+                                             response.headers.get_all('X-Robots-Tag', []))
+                if response.url != url or error:
+                    row['error'] = error or 'Unexpected paycheck page redirect'
+                else:
+                    row['ok'] = True
             else:
                 row['ok'] = True
         row['elapsed_seconds'] = round(time.monotonic() - started, 3)
